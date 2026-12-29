@@ -92,7 +92,7 @@ export function AuditBanner({
   const warningFlags = sortedFlags.filter((f) => f.severity === 'warning');
   const infoFlags = sortedFlags.filter((f) => f.severity === 'info');
 
-  const flagGroups: Array<{
+  const rawFlagGroups: Array<{
     key: AuditFlag['severity'];
     heading: string;
     items: AuditFlag[];
@@ -100,7 +100,9 @@ export function AuditBanner({
     { key: 'error', heading: 'Errors', items: errorFlags },
     { key: 'warning', heading: 'Warnings', items: warningFlags },
     { key: 'info', heading: 'Notes & Reconciliations', items: infoFlags },
-  ].filter((group) => group.items.length > 0);
+  ];
+
+  const flagGroups = rawFlagGroups.filter((group) => group.items.length > 0);
 
   return (
     <section
