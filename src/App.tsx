@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AuditBanner } from './components/AuditBanner';
+import { FilingTimeline } from './components/FilingTimeline';
+import { FinancialChart } from './components/FinancialChart';
 import { KpiGrid } from './components/KpiGrid';
 import { SAMPLE_PAYLOAD } from './data/presets';
 import type { S1239Mode } from './engine/normalizer.types';
@@ -30,11 +32,30 @@ export function App() {
       />
 
       {output.status === 'ok' && (
-        <KpiGrid
-          kpis={output.kpis}
-          s1239Mode={s1239Mode}
-          hasS1239Anomaly={hasS1239Anomaly}
-        />
+        <>
+          <KpiGrid
+            kpis={output.kpis}
+            s1239Mode={s1239Mode}
+            hasS1239Anomaly={hasS1239Anomaly}
+          />
+
+          <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-7">
+              <FinancialChart
+                series={output.chartSeries}
+                s1239Mode={s1239Mode}
+                onS1239ModeChange={setS1239Mode}
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <FilingTimeline
+                items={output.timeline}
+                ledger={output.ledger}
+                totalCount={output.counts.normalizedFilings}
+              />
+            </div>
+          </div>
+        </>
       )}
     </main>
   );
