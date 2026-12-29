@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# FileSure AI Builder — MCA Filings Viewer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite + Tailwind v4 dashboard for inspecting synthetic MCA filings on top of a deterministic normalizer contract (`NormalizerOutput`).
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Quick Start
+```bash
+npm install
+npm test          # Vitest unit tests (src/engine/normalizerEngine.test.ts)
+npm run build     # tsc -b && vite build
+npm run dev       # Local interactive preview
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Normalization & Audit Rules (`src/engine/`)
+- **Dates**: Parses `DD/MM/YYYY` and `YYYY-MM-DD` without timezone drift; rejects invalid dates.
+- **Deduplication (`S1081`)**: Merges duplicate filings while preserving raw filed dates.
+- **Revisions (`S1166` / `S1171`)**: Marks superseded filings and reconciles active revised records.
+- **Unit anomaly (`S1239`)**: Surfaces FY 2023-24 unit flags with an `as_filed` vs. `possible_crore` (`₹8.91 Cr` estimate) toggle and explicit `Estimate` badges.
+- **Chronology & gaps**: Flags loan-order anomalies (`S1190` before `S1102`) and keeps missing FYs (such as `FY 2020-21`) as explicit chart gaps rather than `₹0`.
+
+## Data Note
+`SAMPLE_PAYLOAD` and the `DataIngestionBar` presets (`Empty`, `Broken JSON`, `360+ Filings`) use synthetic/sample data for local inspection and testing.
+
+## AI Session Logs
+Exported session transcripts and backup share links are stored under `ai-chats/`.
