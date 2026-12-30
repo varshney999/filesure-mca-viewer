@@ -2,7 +2,7 @@
 
 - **Project:** `filesure-mca-viewer`
 - **Tool:** Gemini
-- **Share link:** TBD
+- **Share link:** N/A (local export)
 - **Scope:** `src/components/AuditBanner.tsx` and `src/components/KpiGrid.tsx`.
 
 ## Prompts

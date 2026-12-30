@@ -2,7 +2,7 @@
 
 - **Project:** `filesure-mca-viewer`
 - **Tool:** Gemini
-- **Share link:** TBD
+- **Share link:** N/A (local export)
 - **Scope:** Deterministic normalizer contract (`NormalizerOutput`), date parsing, deduplication, revisions, and unit tests.
 
 ## Prompts

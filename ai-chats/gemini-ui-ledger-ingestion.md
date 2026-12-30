@@ -2,7 +2,7 @@
 
 - **Project:** `filesure-mca-viewer`
 - **Tool:** Gemini
-- **Share link:** TBD
+- **Share link:** N/A (local export)
 - **Scope:** `src/components/FilingsLedger.tsx`, `src/components/DataIngestionBar.tsx`, and `src/App.tsx`.
 
 ## Prompts
