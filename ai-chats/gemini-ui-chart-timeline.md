@@ -6,7 +6,7 @@
 - **Scope:** `src/components/FinancialChart.tsx` and `src/components/FilingTimeline.tsx`.
 
 ## Prompts
-- Paste verbatim prompts for chart series, anomaly highlights, and filing chronology.
+- Build `FinancialChart` and `FilingTimeline` so missing FYs like FY 2020-21 render as explicit chart gaps (never ₹0), S1190-before-S1102 loan chronology warnings are highlighted, and superseded vs. active revisions are clear.
 
 ## Steering & Fixes
 - Kept missing FYs (such as `FY 2020-21`) as explicit chart gaps instead of `₹0`.

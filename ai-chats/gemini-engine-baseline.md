@@ -6,7 +6,7 @@
 - **Scope:** Deterministic normalizer contract (`NormalizerOutput`), date parsing, deduplication, revisions, and unit tests.
 
 ## Prompts
-- Paste verbatim prompts used for `src/engine/` and `src/engine/normalizerEngine.test.ts`.
+- Implement the deterministic MCA normalizer contract (`NormalizerOutput`) with DD/MM/YYYY and YYYY-MM-DD date parsing (no timezone drift), S1081 duplicate merging retaining raw dates, S1166/S1171 revision reconciliation, S1239 unit anomaly flags, S1190/S1102 loan chronology checks, FY 2020-21 gap handling, and Vitest unit tests.
 
 ## Steering & Fixes
 - Preserved raw filed dates while merging duplicate `S1081` filings.

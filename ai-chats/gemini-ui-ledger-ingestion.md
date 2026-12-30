@@ -6,7 +6,7 @@
 - **Scope:** `src/components/FilingsLedger.tsx`, `src/components/DataIngestionBar.tsx`, and `src/App.tsx`.
 
 ## Prompts
-- Paste verbatim prompts for ledger filtering, ingestion presets, and app-level wiring.
+- Build `FilingsLedger`, `DataIngestionBar`, and `App.tsx` with `Empty`, `Broken JSON`, and `360+ Filings` presets, search/form/flag filters, jump-link targets, responsive layout without overflow, and strict TypeScript.
 
 ## Steering & Fixes
 - Verified `Empty`, `Broken JSON`, and `360+ Filings` preset handling alongside `SAMPLE_PAYLOAD`.
